@@ -38,3 +38,29 @@ class TarefaRepositorio:
         linhas = self.conexao.execute("SELECT * FROM tarefas ORDER BY id").fetchall()
         tarefas = [Tarefa.de_linha(linha) for linha in linhas]
         return sorted(tarefas, key=lambda tarefa: tarefa.prioridade.peso, reverse=True)
+
+    def atualizar(self, tarefa):
+        """Grava as alterações de uma tarefa existente."""
+        self.conexao.execute(
+            """
+            UPDATE tarefas
+            SET titulo = ?, descricao = ?, responsavel = ?, status = ?, prioridade = ?
+            WHERE id = ?
+            """,
+            (
+                tarefa.titulo,
+                tarefa.descricao,
+                tarefa.responsavel,
+                tarefa.status.value,
+                tarefa.prioridade.value,
+                tarefa.id,
+            ),
+        )
+        self.conexao.commit()
+        return self.buscar(tarefa.id)
+
+    def excluir(self, tarefa_id):
+        """Exclui a tarefa e informa se ela existia."""
+        cursor = self.conexao.execute("DELETE FROM tarefas WHERE id = ?", (tarefa_id,))
+        self.conexao.commit()
+        return cursor.rowcount > 0

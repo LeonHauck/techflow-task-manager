@@ -47,3 +47,28 @@ def consultar_tarefa(tarefa_id):
     if tarefa is None:
         return resposta_nao_encontrada()
     return jsonify(tarefa.para_dict())
+
+
+@api.patch("/<int:tarefa_id>")
+def editar_tarefa(tarefa_id):
+    """Altera apenas os campos enviados, mantendo os demais."""
+    repositorio = obter_repositorio()
+    tarefa = repositorio.buscar(tarefa_id)
+    if tarefa is None:
+        return resposta_nao_encontrada()
+
+    dados = request.get_json()
+    tarefa.titulo = dados.get("titulo", tarefa.titulo)
+    tarefa.descricao = dados.get("descricao", tarefa.descricao)
+    tarefa.responsavel = dados.get("responsavel", tarefa.responsavel)
+    tarefa.status = Status(dados.get("status", tarefa.status.value))
+    tarefa.prioridade = Prioridade(dados.get("prioridade", tarefa.prioridade.value))
+    return jsonify(repositorio.atualizar(tarefa).para_dict())
+
+
+@api.delete("/<int:tarefa_id>")
+def excluir_tarefa(tarefa_id):
+    """Exclui uma tarefa."""
+    if not obter_repositorio().excluir(tarefa_id):
+        return resposta_nao_encontrada()
+    return "", 204
