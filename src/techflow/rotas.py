@@ -1,10 +1,13 @@
 """Rotas da API de tarefas."""
 
+from dataclasses import replace
+
 from flask import Blueprint, jsonify, request
 
 from techflow.database import obter_conexao
-from techflow.models import Prioridade, Status, Tarefa
+from techflow.models import Tarefa
 from techflow.repositorio import TarefaRepositorio
+from techflow.validacao import ErroValidacao, validar_tarefa
 
 api = Blueprint("api", __name__, url_prefix="/api/tarefas")
 
@@ -19,18 +22,18 @@ def resposta_nao_encontrada():
     return jsonify(erro="Tarefa não encontrada."), 404
 
 
+@api.errorhandler(ErroValidacao)
+def tratar_erro_validacao(erro):
+    """Devolve ao usuário a mensagem do erro de validação."""
+    return jsonify(erro=str(erro)), 400
+
+
 @api.post("")
 def criar_tarefa():
     """Cria uma tarefa com os dados enviados em JSON."""
-    dados = request.get_json()
-    tarefa = Tarefa(
-        titulo=dados["titulo"],
-        descricao=dados.get("descricao", ""),
-        responsavel=dados.get("responsavel", ""),
-        status=Status(dados.get("status", Status.A_FAZER.value)),
-        prioridade=Prioridade(dados.get("prioridade", Prioridade.MEDIA.value)),
-    )
-    criada = obter_repositorio().adicionar(tarefa)
+    # Com silent=True, um JSON malformado vira None e é recusado na validação.
+    dados = validar_tarefa(request.get_json(silent=True))
+    criada = obter_repositorio().adicionar(Tarefa(**dados))
     return jsonify(criada.para_dict()), 201
 
 
@@ -57,13 +60,9 @@ def editar_tarefa(tarefa_id):
     if tarefa is None:
         return resposta_nao_encontrada()
 
-    dados = request.get_json()
-    tarefa.titulo = dados.get("titulo", tarefa.titulo)
-    tarefa.descricao = dados.get("descricao", tarefa.descricao)
-    tarefa.responsavel = dados.get("responsavel", tarefa.responsavel)
-    tarefa.status = Status(dados.get("status", tarefa.status.value))
-    tarefa.prioridade = Prioridade(dados.get("prioridade", tarefa.prioridade.value))
-    return jsonify(repositorio.atualizar(tarefa).para_dict())
+    dados = validar_tarefa(request.get_json(silent=True), parcial=True)
+    alterada = replace(tarefa, **dados)
+    return jsonify(repositorio.atualizar(alterada).para_dict())
 
 
 @api.delete("/<int:tarefa_id>")

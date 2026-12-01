@@ -44,9 +44,9 @@
     <form id="formulario" novalidate>
       <h2 id="titulo-janela">Nova tarefa</h2>
 
-      <label>Título <input name="titulo" autocomplete="off"></label>
-      <label>Descrição <textarea name="descricao" rows="3"></textarea></label>
-      <label>Responsável <input name="responsavel" autocomplete="off"></label>
+      <label>Título <input name="titulo" maxlength="100" autocomplete="off"></label>
+      <label>Descrição <textarea name="descricao" maxlength="500" rows="3"></textarea></label>
+      <label>Responsável <input name="responsavel" maxlength="60" autocomplete="off"></label>
 
       <div class="lado-a-lado">
         <label>Status
