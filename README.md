@@ -1,5 +1,7 @@
 # TechFlow Task Manager
 
+[![CI](https://github.com/LeonHauck/techflow-task-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/LeonHauck/techflow-task-manager/actions/workflows/ci.yml)
+
 Sistema web de gerenciamento de tarefas baseado em metodologias ágeis, desenvolvido pela empresa fictícia **TechFlow Solutions** para uma startup de logística.
 
 > Projeto acadêmico da disciplina de Engenharia de Software, do curso de Análise e Desenvolvimento de Sistemas da UniFECAF.
