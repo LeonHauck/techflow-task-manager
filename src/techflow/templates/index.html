@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechFlow Task Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>TechFlow Task Manager</h1>
+      <p>Gestão ágil das tarefas da operação</p>
+    </div>
+    <button type="button" class="botao principal" id="nova-tarefa">Nova tarefa</button>
+  </header>
+
+  <main>
+    <!-- Resumo de desempenho: os números são preenchidos pelo quadro.js -->
+    <section class="resumo" aria-label="Resumo das tarefas">
+      <div class="indicador"><strong id="total">0</strong><span>Total</span></div>
+      {% for status in lista_status %}
+      <div class="indicador">
+        <strong data-total="{{ status.value }}">0</strong><span>{{ status.rotulo }}</span>
+      </div>
+      {% endfor %}
+      <div class="indicador"><strong id="percentual">0%</strong><span>Progresso</span></div>
+    </section>
+
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+
+    <section class="quadro" aria-label="Quadro de tarefas">
+      {% for status in lista_status %}
+      <section class="coluna" data-status="{{ status.value }}" aria-label="{{ status.rotulo }}">
+        <h2>{{ status.rotulo }}</h2>
+        <div class="cartoes"></div>
+      </section>
+      {% endfor %}
+    </section>
+  </main>
+
+  <!-- Janela usada para criar e para editar uma tarefa -->
+  <dialog id="janela" aria-labelledby="titulo-janela">
+    <form id="formulario" novalidate>
+      <h2 id="titulo-janela">Nova tarefa</h2>
+
+      <label>Título <input name="titulo" autocomplete="off"></label>
+      <label>Descrição <textarea name="descricao" rows="3"></textarea></label>
+      <label>Responsável <input name="responsavel" autocomplete="off"></label>
+
+      <div class="lado-a-lado">
+        <label>Status
+          <select name="status">
+            {% for status in lista_status %}
+            <option value="{{ status.value }}">{{ status.rotulo }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Prioridade
+          <select name="prioridade">
+            {% for prioridade in lista_prioridades %}
+            <option value="{{ prioridade.value }}">{{ prioridade.rotulo }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <p class="erro" id="erro-formulario" role="alert" hidden></p>
+
+      <div class="acoes">
+        <button type="button" class="botao perigo" id="excluir">Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" id="cancelar">Cancelar</button>
+        <button type="submit" class="botao principal">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='quadro.js') }}"></script>
+</body>
+</html>

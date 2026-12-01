@@ -2,9 +2,10 @@
 
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, render_template
 
 from techflow.database import iniciar_banco
+from techflow.models import Prioridade, Status
 from techflow.rotas import api
 
 # Raiz do repositório, dois níveis acima deste pacote (src/techflow).
@@ -29,7 +30,7 @@ def create_app(config=None):
 
     @app.get("/")
     def inicio():
-        # Página provisória, usada para confirmar que a aplicação está no ar.
-        return "TechFlow Task Manager em execução"
+        """Exibe o quadro Kanban."""
+        return render_template("index.html", lista_status=Status, lista_prioridades=Prioridade)
 
     return app
