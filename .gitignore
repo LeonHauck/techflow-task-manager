@@ -1,0 +1,19 @@
+# Ambiente virtual
+.venv/
+
+# Arquivos gerados pelo Python
+__pycache__/
+*.pyc
+
+# Cache das ferramentas
+.pytest_cache/
+.ruff_cache/
+
+# Banco de dados local
+instance/
+*.db
+
+# Configurações do editor e do sistema
+.vscode/
+.idea/
+desktop.ini

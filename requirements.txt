@@ -1,0 +1,2 @@
+# Dependências para executar o sistema
+Flask==3.1.3
