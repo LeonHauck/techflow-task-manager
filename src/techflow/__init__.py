@@ -5,6 +5,7 @@ from pathlib import Path
 from flask import Flask
 
 from techflow.database import iniciar_banco
+from techflow.rotas import api
 
 # Raiz do repositório, dois níveis acima deste pacote (src/techflow).
 RAIZ_PROJETO = Path(__file__).resolve().parents[2]
@@ -22,6 +23,9 @@ def create_app(config=None):
         app.config.update(config)
 
     iniciar_banco(app)
+    app.register_blueprint(api)
+    # Mantém os acentos legíveis nas respostas em JSON.
+    app.json.ensure_ascii = False
 
     @app.get("/")
     def inicio():

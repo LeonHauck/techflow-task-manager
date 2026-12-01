@@ -1,0 +1,40 @@
+"""Acesso às tarefas gravadas no banco de dados."""
+
+from techflow.models import Tarefa
+
+
+class TarefaRepositorio:
+    """Concentra os comandos SQL, para que as rotas não dependam do banco."""
+
+    def __init__(self, conexao):
+        self.conexao = conexao
+
+    def adicionar(self, tarefa):
+        """Grava uma nova tarefa e a retorna com o id gerado."""
+        # Os "?" impedem que o texto do usuário seja executado como SQL.
+        cursor = self.conexao.execute(
+            """
+            INSERT INTO tarefas (titulo, descricao, responsavel, status, prioridade)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                tarefa.titulo,
+                tarefa.descricao,
+                tarefa.responsavel,
+                tarefa.status.value,
+                tarefa.prioridade.value,
+            ),
+        )
+        self.conexao.commit()
+        return self.buscar(cursor.lastrowid)
+
+    def buscar(self, tarefa_id):
+        """Retorna a tarefa com o id informado, ou None se ela não existir."""
+        linha = self.conexao.execute("SELECT * FROM tarefas WHERE id = ?", (tarefa_id,)).fetchone()
+        return Tarefa.de_linha(linha) if linha else None
+
+    def listar(self):
+        """Retorna todas as tarefas, da maior para a menor prioridade."""
+        linhas = self.conexao.execute("SELECT * FROM tarefas ORDER BY id").fetchall()
+        tarefas = [Tarefa.de_linha(linha) for linha in linhas]
+        return sorted(tarefas, key=lambda tarefa: tarefa.prioridade.peso, reverse=True)

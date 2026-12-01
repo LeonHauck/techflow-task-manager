@@ -70,3 +70,15 @@ class Tarefa:
             prioridade=Prioridade(linha["prioridade"]),
             criada_em=linha["criada_em"],
         )
+
+    def para_dict(self):
+        """Converte a tarefa para o formato usado nas respostas da API."""
+        return {
+            "id": self.id,
+            "titulo": self.titulo,
+            "descricao": self.descricao,
+            "responsavel": self.responsavel,
+            "status": self.status.value,
+            "prioridade": self.prioridade.value,
+            "criada_em": self.criada_em,
+        }
