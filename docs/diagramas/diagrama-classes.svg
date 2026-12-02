@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="780" viewBox="0 0 1180 780" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#1b2b30">
+<title>Diagrama de Classes — TechFlow Task Manager</title>
+<defs><marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#1b2b30" stroke-width="1.4"/></marker><marker id="heranca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L15 8 L1 15 Z" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/></marker></defs>
+<rect width="1180" height="780" fill="#fff"/>
+<text x="24" y="34" font-size="20" font-weight="700">Diagrama de Classes — TechFlow Task Manager</text>
+<rect x="30" y="70" width="340" height="204" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="30" y="70" width="340" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="200.0" y="90" text-anchor="middle" font-size="12.5">«módulo»</text>
+<text x="200.0" y="111" text-anchor="middle" font-weight="700">rotas</text>
+<line x1="30.0" y1="158.0" x2="370.0" y2="158.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="40" y="144" >+ api: Blueprint</text>
+<text x="40" y="180" >+ criar_tarefa(): Response</text>
+<text x="40" y="200" >+ listar_tarefas(): Response</text>
+<text x="40" y="220" >+ consultar_tarefa(tarefa_id): Response</text>
+<text x="40" y="240" >+ editar_tarefa(tarefa_id): Response</text>
+<text x="40" y="260" >+ excluir_tarefa(tarefa_id): Response</text>
+<rect x="450" y="70" width="390" height="164" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="450" y="70" width="390" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="645.0" y="90" text-anchor="middle" font-size="12.5">«módulo»</text>
+<text x="645.0" y="111" text-anchor="middle" font-weight="700">validacao</text>
+<line x1="450.0" y1="158.0" x2="840.0" y2="158.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="460" y="144" >+ LIMITES: dict</text>
+<text x="460" y="180" >+ validar_tarefa(dados, parcial): dict</text>
+<text x="460" y="200" >+ validar_texto(campo, valor): str</text>
+<text x="460" y="220" >+ validar_opcao(opcoes, valor, mensagem)</text>
+<rect x="920" y="70" width="230" height="68" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="920" y="70" width="230" height="36" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="1035.0" y="93" text-anchor="middle" font-weight="700">Exception</text>
+<line x1="920.0" y1="122.0" x2="1150.0" y2="122.0" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="920" y="200" width="230" height="68" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="920" y="200" width="230" height="36" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="1035.0" y="223" text-anchor="middle" font-weight="700">ErroValidacao</text>
+<line x1="920.0" y1="252.0" x2="1150.0" y2="252.0" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="30" y="370" width="340" height="188" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="30" y="370" width="340" height="36" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="200.0" y="393" text-anchor="middle" font-weight="700">TarefaRepositorio</text>
+<line x1="30.0" y1="442.0" x2="370.0" y2="442.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="40" y="428" >+ conexao: sqlite3.Connection</text>
+<text x="40" y="464" >+ adicionar(tarefa): Tarefa</text>
+<text x="40" y="484" >+ buscar(tarefa_id): Tarefa | None</text>
+<text x="40" y="504" >+ listar(): list[Tarefa]</text>
+<text x="40" y="524" >+ atualizar(tarefa): Tarefa</text>
+<text x="40" y="544" >+ excluir(tarefa_id): bool</text>
+<rect x="450" y="370" width="390" height="264" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="450" y="370" width="390" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="645.0" y="390" text-anchor="middle" font-size="12.5">«dataclass»</text>
+<text x="645.0" y="411" text-anchor="middle" font-weight="700">Tarefa</text>
+<line x1="450.0" y1="578.0" x2="840.0" y2="578.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="460" y="444" >+ id: int | None</text>
+<text x="460" y="464" >+ titulo: str</text>
+<text x="460" y="484" >+ descricao: str</text>
+<text x="460" y="504" >+ responsavel: str</text>
+<text x="460" y="524" >+ status: Status</text>
+<text x="460" y="544" >+ prioridade: Prioridade</text>
+<text x="460" y="564" >+ criada_em: str | None</text>
+<text x="460" y="600" >+ de_linha(linha): Tarefa</text>
+<text x="460" y="620" >+ para_dict(): dict</text>
+<rect x="920" y="340" width="230" height="164" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="920" y="340" width="230" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="1035.0" y="360" text-anchor="middle" font-size="12.5">«enumeration»</text>
+<text x="1035.0" y="381" text-anchor="middle" font-weight="700">Status</text>
+<line x1="920.0" y1="468.0" x2="1150.0" y2="468.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="930" y="414" >A_FAZER</text>
+<text x="930" y="434" >EM_PROGRESSO</text>
+<text x="930" y="454" >CONCLUIDO</text>
+<text x="930" y="490" >+ rotulo: str</text>
+<rect x="920" y="560" width="230" height="204" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="920" y="560" width="230" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="1035.0" y="580" text-anchor="middle" font-size="12.5">«enumeration»</text>
+<text x="1035.0" y="601" text-anchor="middle" font-weight="700">Prioridade</text>
+<line x1="920.0" y1="708.0" x2="1150.0" y2="708.0" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="930" y="634" >BAIXA</text>
+<text x="930" y="654" >MEDIA</text>
+<text x="930" y="674" >ALTA</text>
+<text x="930" y="694" >CRITICA</text>
+<text x="930" y="730" >+ rotulo: str</text>
+<text x="930" y="750" >+ peso: int</text>
+<line x1="370.0" y1="140.0" x2="450.0" y2="140.0" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="387.0" y="119.0" width="46.0" height="18" fill="#fff"/><text x="410" y="132" text-anchor="middle" font-size="12.5">«usa»</text>
+<line x1="200.0" y1="274.0" x2="200.0" y2="370.0" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="177.0" y="317.0" width="46.0" height="18" fill="#fff"/><text x="200" y="330" text-anchor="middle" font-size="12.5">«usa»</text>
+<line x1="840.0" y1="230.0" x2="920.0" y2="230.0" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="849.8" y="209.0" width="60.4" height="18" fill="#fff"/><text x="880" y="222" text-anchor="middle" font-size="12.5">«lança»</text>
+<line x1="1035.0" y1="200.0" x2="1035.0" y2="138.0" stroke="#1b2b30" stroke-width="1.4" marker-end="url(#heranca)"/>
+<line x1="370.0" y1="470.0" x2="450.0" y2="470.0" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="387.0" y="449.0" width="46.0" height="18" fill="#fff"/><text x="410" y="462" text-anchor="middle" font-size="12.5">«usa»</text>
+<text x="438" y="490" text-anchor="end" font-size="12.5">0..*</text>
+<line x1="840.0" y1="440.0" x2="920.0" y2="440.0" stroke="#1b2b30" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="848" y="432" font-size="12.5">status</text>
+<text x="912" y="458" text-anchor="end" font-size="12.5">1</text>
+<line x1="840.0" y1="640.0" x2="920.0" y2="640.0" stroke="#1b2b30" stroke-width="1.4" marker-end="url(#seta)"/>
+<text x="848" y="632" font-size="12.5">prioridade</text>
+<text x="912" y="658" text-anchor="end" font-size="12.5">1</text>
+</svg>

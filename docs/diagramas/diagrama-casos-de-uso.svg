@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#1b2b30">
+<title>Diagrama de Casos de Uso — TechFlow Task Manager</title>
+<defs><marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#1b2b30" stroke-width="1.4"/></marker><marker id="heranca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L15 8 L1 15 Z" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/></marker></defs>
+<rect width="1040" height="760" fill="#fff"/>
+<text x="24" y="34" font-size="20" font-weight="700">Diagrama de Casos de Uso — TechFlow Task Manager</text>
+<rect x="250" y="60" width="760" height="670" rx="6" fill="#f6fafb" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="630" y="88" text-anchor="middle" font-weight="700">TechFlow Task Manager</text>
+<line x1="134.0" y1="288.0" x2="335.0" y2="140.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="288.0" x2="335.0" y2="225.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="288.0" x2="335.0" y2="310.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="288.0" x2="335.0" y2="395.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="288.0" x2="335.0" y2="480.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="598.0" x2="335.0" y2="580.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="134.0" y1="598.0" x2="335.0" y2="665.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="110.0" y1="566.0" x2="110.0" y2="380.0" stroke="#1b2b30" stroke-width="1.4" marker-end="url(#heranca)"/>
+<line x1="605.0" y1="140.0" x2="835.7" y2="331.5" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="664.5" y="203.4" width="74.8" height="18" fill="#fff"/><text x="701.8808566408719" y="216.42939041883707" text-anchor="middle" font-size="12.5">«include»</text>
+<line x1="605.0" y1="310.0" x2="779.5" y2="342.9" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="640.9" y="306.8" width="74.8" height="18" fill="#fff"/><text x="678.3061203905522" y="319.8313434699155" text-anchor="middle" font-size="12.5">«include»</text>
+<line x1="605.0" y1="395.0" x2="771.0" y2="373.1" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="637.3" y="368.8" width="74.8" height="18" fill="#fff"/><text x="674.7192598591987" y="381.791795867653" text-anchor="middle" font-size="12.5">«include»</text>
+<line x1="605.0" y1="580.0" x2="835.7" y2="388.5" stroke="#1b2b30" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#seta)"/>
+<rect x="664.5" y="482.6" width="74.8" height="18" fill="#fff"/><text x="701.8808566408719" y="495.5706095811629" text-anchor="middle" font-size="12.5">«include»</text>
+<ellipse cx="470" cy="140" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="145" text-anchor="middle">Cadastrar tarefa</text>
+<ellipse cx="470" cy="225" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="230" text-anchor="middle">Consultar quadro de tarefas</text>
+<ellipse cx="470" cy="310" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="315" text-anchor="middle">Editar tarefa</text>
+<ellipse cx="470" cy="395" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="400" text-anchor="middle">Mover tarefa entre colunas</text>
+<ellipse cx="470" cy="480" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="485" text-anchor="middle">Excluir tarefa</text>
+<ellipse cx="470" cy="580" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="585" text-anchor="middle">Priorizar tarefas críticas</text>
+<ellipse cx="470" cy="665" rx="135" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="470" y="670" text-anchor="middle">Acompanhar indicadores</text>
+<ellipse cx="870" cy="360" rx="110" ry="30" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
+<text x="870" y="365" text-anchor="middle">Validar dados</text>
+<g fill="none" stroke="#1b2b30" stroke-width="1.6"><circle cx="110" cy="268" r="11"/><line x1="110" y1="279" x2="110" y2="308"/><line x1="92" y1="288" x2="128" y2="288"/><line x1="110" y1="308" x2="95" y2="330"/><line x1="110" y1="308" x2="125" y2="330"/></g>
+<text x="110" y="352" text-anchor="middle" font-weight="600">Colaborador</text>
+<g fill="none" stroke="#1b2b30" stroke-width="1.6"><circle cx="110" cy="578" r="11"/><line x1="110" y1="589" x2="110" y2="618"/><line x1="92" y1="598" x2="128" y2="598"/><line x1="110" y1="618" x2="95" y2="640"/><line x1="110" y1="618" x2="125" y2="640"/></g>
+<text x="110" y="662" text-anchor="middle" font-weight="600">Gestor</text>
+</svg>
