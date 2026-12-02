@@ -14,7 +14,7 @@
 <text x="40" y="220" >+ consultar_tarefa(tarefa_id): Response</text>
 <text x="40" y="240" >+ editar_tarefa(tarefa_id): Response</text>
 <text x="40" y="260" >+ excluir_tarefa(tarefa_id): Response</text>
-<rect x="450" y="70" width="390" height="164" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="450" y="70" width="390" height="184" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
 <rect x="450" y="70" width="390" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
 <text x="645.0" y="90" text-anchor="middle" font-size="12.5">«módulo»</text>
 <text x="645.0" y="111" text-anchor="middle" font-weight="700">validacao</text>
@@ -23,6 +23,7 @@
 <text x="460" y="180" >+ validar_tarefa(dados, parcial): dict</text>
 <text x="460" y="200" >+ validar_texto(campo, valor): str</text>
 <text x="460" y="220" >+ validar_opcao(opcoes, valor, mensagem)</text>
+<text x="460" y="240" >+ validar_prazo(valor): date | None</text>
 <rect x="920" y="70" width="230" height="68" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
 <rect x="920" y="70" width="230" height="36" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
 <text x="1035.0" y="93" text-anchor="middle" font-weight="700">Exception</text>
@@ -41,20 +42,22 @@
 <text x="40" y="504" >+ listar(): list[Tarefa]</text>
 <text x="40" y="524" >+ atualizar(tarefa): Tarefa</text>
 <text x="40" y="544" >+ excluir(tarefa_id): bool</text>
-<rect x="450" y="370" width="390" height="264" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
+<rect x="450" y="370" width="390" height="304" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
 <rect x="450" y="370" width="390" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
 <text x="645.0" y="390" text-anchor="middle" font-size="12.5">«dataclass»</text>
 <text x="645.0" y="411" text-anchor="middle" font-weight="700">Tarefa</text>
-<line x1="450.0" y1="578.0" x2="840.0" y2="578.0" stroke="#1b2b30" stroke-width="1.4"/>
+<line x1="450.0" y1="598.0" x2="840.0" y2="598.0" stroke="#1b2b30" stroke-width="1.4"/>
 <text x="460" y="444" >+ id: int | None</text>
 <text x="460" y="464" >+ titulo: str</text>
 <text x="460" y="484" >+ descricao: str</text>
 <text x="460" y="504" >+ responsavel: str</text>
 <text x="460" y="524" >+ status: Status</text>
 <text x="460" y="544" >+ prioridade: Prioridade</text>
-<text x="460" y="564" >+ criada_em: str | None</text>
-<text x="460" y="600" >+ de_linha(linha): Tarefa</text>
-<text x="460" y="620" >+ para_dict(): dict</text>
+<text x="460" y="564" >+ prazo: date | None</text>
+<text x="460" y="584" >+ criada_em: str | None</text>
+<text x="460" y="620" >+ de_linha(linha): Tarefa</text>
+<text x="460" y="640" >+ esta_atrasada(hoje): bool</text>
+<text x="460" y="660" >+ para_dict(): dict</text>
 <rect x="920" y="340" width="230" height="164" fill="#fff" stroke="#1b2b30" stroke-width="1.4"/>
 <rect x="920" y="340" width="230" height="52" fill="#e3eff1" stroke="#1b2b30" stroke-width="1.4"/>
 <text x="1035.0" y="360" text-anchor="middle" font-size="12.5">«enumeration»</text>

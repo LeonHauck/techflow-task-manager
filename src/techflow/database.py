@@ -25,8 +25,16 @@ def fechar_conexao(_erro=None):
 
 
 def criar_tabelas():
-    """Cria as tabelas que ainda não existem."""
-    obter_conexao().executescript(CAMINHO_SCHEMA.read_text(encoding="utf-8"))
+    """Cria as tabelas que ainda não existem e atualiza as antigas."""
+    conexao = obter_conexao()
+    conexao.executescript(CAMINHO_SCHEMA.read_text(encoding="utf-8"))
+
+    # Mudança de escopo: bancos criados antes dela não têm a coluna prazo.
+    # A coluna é adicionada sem apagar as tarefas que já existem.
+    colunas = [coluna["name"] for coluna in conexao.execute("PRAGMA table_info(tarefas)")]
+    if "prazo" not in colunas:
+        conexao.execute("ALTER TABLE tarefas ADD COLUMN prazo TEXT")
+        conexao.commit()
 
 
 def iniciar_banco(app):

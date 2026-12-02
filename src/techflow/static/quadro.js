@@ -52,6 +52,12 @@ function criarElemento(tag, classe, texto = "") {
   return elemento;
 }
 
+// Converte AAAA-MM-DD para DD/MM/AAAA sem usar fuso horário.
+function formatarData(texto) {
+  const [ano, mes, dia] = texto.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
 function criarCartao(tarefa) {
   const cartao = criarElemento("div", "cartao");
   // Permite abrir o cartão também pelo teclado.
@@ -71,6 +77,16 @@ function criarCartao(tarefa) {
     criarElemento("span", "responsavel", tarefa.responsavel || "Sem responsável")
   );
   cartao.append(rodape);
+
+  // Mudança de escopo: prazo e alerta de atraso.
+  if (tarefa.prazo) {
+    const prazo = criarElemento("p", "prazo", `Prazo: ${formatarData(tarefa.prazo)}`);
+    if (tarefa.atrasada) {
+      cartao.classList.add("atrasada");
+      prazo.append(criarElemento("span", "selo-atraso", "Atrasada"));
+    }
+    cartao.append(prazo);
+  }
 
   cartao.addEventListener("click", () => abrirJanela(tarefa));
   cartao.addEventListener("keydown", (evento) => {
@@ -102,6 +118,9 @@ function desenharQuadro(tarefas) {
 
   const concluidas = tarefas.filter((tarefa) => tarefa.status === "concluido").length;
   const percentual = tarefas.length ? Math.round((concluidas / tarefas.length) * 100) : 0;
+  const atrasadas = tarefas.filter((tarefa) => tarefa.atrasada).length;
+  document.querySelector("#atrasadas").textContent = atrasadas;
+  document.querySelector(".indicador.atrasadas").classList.toggle("ativo", atrasadas > 0);
   document.querySelector("#total").textContent = tarefas.length;
   document.querySelector("#percentual").textContent = `${percentual}%`;
 }
@@ -122,7 +141,7 @@ function abrirJanela(tarefa = null) {
   formulario.elements.prioridade.value = "media";
   if (tarefa) {
     [...formulario.elements].forEach((campo) => {
-      if (campo.name) campo.value = tarefa[campo.name];
+      if (campo.name) campo.value = tarefa[campo.name] ?? "";
     });
   }
 

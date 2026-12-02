@@ -1,5 +1,8 @@
 """Validação dos dados informados pelo usuário."""
 
+import re
+from datetime import date
+
 from techflow.models import Prioridade, Status
 
 # Quantidade máxima de caracteres de cada campo de texto.
@@ -34,6 +37,19 @@ def validar_opcao(opcoes, valor, mensagem):
         raise ErroValidacao(mensagem) from erro
 
 
+def validar_prazo(valor):
+    """Converte o prazo (AAAA-MM-DD) em data. Vazio ou None remove o prazo."""
+    if valor is None or valor == "":
+        return None
+    if not isinstance(valor, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", valor):
+        raise ErroValidacao("Prazo inválido. Use o formato AAAA-MM-DD.")
+    try:
+        return date.fromisoformat(valor)
+    except ValueError as erro:
+        # Formato certo, mas data inexistente, como 2026-02-30.
+        raise ErroValidacao("Prazo inválido. Informe uma data que exista.") from erro
+
+
 def validar_tarefa(dados, parcial=False):
     """Valida os dados de uma tarefa e retorna apenas os campos conhecidos.
 
@@ -52,4 +68,6 @@ def validar_tarefa(dados, parcial=False):
         validos["prioridade"] = validar_opcao(
             Prioridade, dados["prioridade"], "Prioridade inválida."
         )
+    if "prazo" in dados:
+        validos["prazo"] = validar_prazo(dados["prazo"])
     return validos

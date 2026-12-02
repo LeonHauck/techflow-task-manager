@@ -1,6 +1,7 @@
 """Modelos do domínio: a tarefa e seus valores possíveis."""
 
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 
 
@@ -54,6 +55,8 @@ class Tarefa:
     responsavel: str = ""
     status: Status = Status.A_FAZER
     prioridade: Prioridade = Prioridade.MEDIA
+    # Data limite da tarefa (mudança de escopo). None indica tarefa sem prazo.
+    prazo: date | None = None
     # Preenchidos pelo banco de dados quando a tarefa é salva.
     id: int | None = None
     criada_em: str | None = None
@@ -68,8 +71,17 @@ class Tarefa:
             responsavel=linha["responsavel"],
             status=Status(linha["status"]),
             prioridade=Prioridade(linha["prioridade"]),
+            prazo=date.fromisoformat(linha["prazo"]) if linha["prazo"] else None,
             criada_em=linha["criada_em"],
         )
+
+    def esta_atrasada(self, hoje=None):
+        """Indica se o prazo já passou e a tarefa ainda não foi concluída.
+
+        O parâmetro hoje permite que os testes simulem qualquer data.
+        """
+        hoje = hoje or date.today()
+        return self.prazo is not None and self.prazo < hoje and self.status is not Status.CONCLUIDO
 
     def para_dict(self):
         """Converte a tarefa para o formato usado nas respostas da API."""
@@ -80,5 +92,7 @@ class Tarefa:
             "responsavel": self.responsavel,
             "status": self.status.value,
             "prioridade": self.prioridade.value,
+            "prazo": self.prazo.isoformat() if self.prazo else None,
+            "atrasada": self.esta_atrasada(),
             "criada_em": self.criada_em,
         }

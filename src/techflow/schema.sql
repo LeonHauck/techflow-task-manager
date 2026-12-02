@@ -9,5 +9,7 @@ CREATE TABLE IF NOT EXISTS tarefas (
                 CHECK (status IN ('a_fazer', 'em_progresso', 'concluido')),
     prioridade  TEXT NOT NULL DEFAULT 'media'
                 CHECK (prioridade IN ('baixa', 'media', 'alta', 'critica')),
+    -- Data limite no formato AAAA-MM-DD; NULL indica tarefa sem prazo.
+    prazo       TEXT,
     criada_em   TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
 );

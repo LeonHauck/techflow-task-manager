@@ -54,7 +54,7 @@ main {
 /* Resumo */
 .resumo {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   margin-bottom: 24px;
   background: var(--superficie);
   border: 1px solid var(--borda);
@@ -65,6 +65,7 @@ main {
 .indicador + .indicador { border-left: 1px solid var(--borda); }
 .indicador strong { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 .indicador span { color: var(--texto-suave); font-size: 0.85rem; }
+.indicador.atrasadas.ativo strong { color: var(--critica); }
 
 /* Quadro */
 .quadro {
@@ -122,6 +123,22 @@ main {
 
 .cartao .prioridade { color: var(--cor); font-weight: 600; }
 .cartao .responsavel { color: var(--texto-suave); }
+
+/* Prazo e alerta de atraso */
+.cartao .prazo { margin-top: 8px; color: var(--texto-suave); font-size: 0.82rem; }
+.cartao.atrasada { background: #fdf3f2; }
+.cartao.atrasada .prazo { color: var(--critica); font-weight: 600; }
+
+.selo-atraso {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  background: var(--critica);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
 
 /* Botões */
 .botao {
@@ -190,5 +207,6 @@ textarea { resize: vertical; }
   .quadro { grid-template-columns: minmax(0, 1fr); }
   .coluna { min-height: 120px; }
   .resumo { grid-template-columns: repeat(2, 1fr); }
+  .lado-a-lado { grid-template-columns: 1fr; }
   .indicador + .indicador { border-left: 0; }
 }

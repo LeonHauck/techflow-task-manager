@@ -118,6 +118,7 @@ def diagrama_classes():
             "+ validar_tarefa(dados, parcial): dict",
             "+ validar_texto(campo, valor): str",
             "+ validar_opcao(opcoes, valor, mensagem)",
+            "+ validar_prazo(valor): date | None",
         ],
     )
     el += e
@@ -154,9 +155,10 @@ def diagrama_classes():
             "+ responsavel: str",
             "+ status: Status",
             "+ prioridade: Prioridade",
+            "+ prazo: date | None",
             "+ criada_em: str | None",
         ],
-        ["+ de_linha(linha): Tarefa", "+ para_dict(): dict"],
+        ["+ de_linha(linha): Tarefa", "+ esta_atrasada(hoje): bool", "+ para_dict(): dict"],
     )
     el += e
     e, h_status = classe(
@@ -226,32 +228,33 @@ def ator(x, y, nome):
 
 
 def diagrama_casos_de_uso():
-    W, H = 1040, 760
+    W, H = 1040, 820
     el = cabecalho_svg(W, H, "Diagrama de Casos de Uso — TechFlow Task Manager")
 
     # Fronteira do sistema
     el.append(
-        f'<rect x="250" y="60" width="760" height="670" rx="6" fill="#f6fafb" '
+        f'<rect x="250" y="60" width="760" height="730" rx="6" fill="#f6fafb" '
         f'stroke="{TINTA}" stroke-width="1.4"/>'
     )
     el.append(texto(630, 88, "TechFlow Task Manager", text_anchor="middle", font_weight="700"))
 
     casos = {
         "cadastrar": (470, 140, "Cadastrar tarefa"),
-        "consultar": (470, 225, "Consultar quadro de tarefas"),
-        "editar": (470, 310, "Editar tarefa"),
-        "mover": (470, 395, "Mover tarefa entre colunas"),
-        "excluir": (470, 480, "Excluir tarefa"),
-        "priorizar": (470, 580, "Priorizar tarefas críticas"),
-        "indicadores": (470, 665, "Acompanhar indicadores"),
-        "validar": (870, 360, "Validar dados"),
+        "consultar": (470, 220, "Consultar quadro de tarefas"),
+        "editar": (470, 300, "Editar tarefa"),
+        "prazo": (470, 380, "Definir prazo da tarefa"),
+        "mover": (470, 460, "Mover tarefa entre colunas"),
+        "excluir": (470, 540, "Excluir tarefa"),
+        "priorizar": (470, 645, "Priorizar tarefas críticas"),
+        "indicadores": (470, 725, "Acompanhar atrasos e progresso"),
+        "validar": (870, 390, "Validar dados"),
     }
     RX, RY = 135, 30
-    atores = {"colab": (110, 330, "Colaborador"), "gestor": (110, 640, "Gestor")}
+    atores = {"colab": (110, 382, "Colaborador"), "gestor": (110, 727, "Gestor")}
 
     # Associações ator — caso de uso (a partir do ombro do boneco)
     ligacoes = {
-        "colab": ["cadastrar", "consultar", "editar", "mover", "excluir"],
+        "colab": ["cadastrar", "consultar", "editar", "prazo", "mover", "excluir"],
         "gestor": ["priorizar", "indicadores"],
     }
     for a, lista in ligacoes.items():
@@ -264,11 +267,11 @@ def diagrama_casos_de_uso():
 
     # Generalização: Gestor é um Colaborador com responsabilidades extras
     gx, gy, _ = atores["gestor"]
-    el.append(linha(gx, gy - 74, gx, 330 + 50, False, "heranca"))
+    el.append(linha(gx, gy - 74, gx, atores["colab"][1] + 50, False, "heranca"))
 
     # Inclusões
     vx, vy, _ = casos["validar"]
-    for c in ("cadastrar", "editar", "mover", "priorizar"):
+    for c in ("cadastrar", "editar", "prazo", "mover", "priorizar"):
         cx, cy, _ = casos[c]
         # Sai do ponto mais à direita da elipse, onde não há outros elementos.
         x1, y1 = cx + RX, cy
