@@ -205,6 +205,7 @@ techflow-task-manager/
 
 ## Documentação
 
+- Documento teórico em [PDF](docs/documento-teorico.pdf) e em [DOCX](docs/documento-teorico.docx): metodologia, modelagem, mudança de escopo, testes e prints comentados
 - [Diagramas UML](docs/diagramas/README.md): casos de uso e classes, com a explicação de cada elemento
 - [Prints do projeto](docs/prints/): Kanban em cada fase, testes e pipeline aprovado
 
