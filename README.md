@@ -28,6 +28,32 @@ O cliente precisa acompanhar o fluxo de trabalho da equipe, priorizar tarefas cr
 - Aplicativo para celular
 - Integração com outros sistemas do cliente
 
+## Mudança de escopo: prazo e alerta de atraso
+
+### O que mudou
+
+Durante o desenvolvimento, depois de ver o quadro funcionando, o cliente pediu uma funcionalidade nova:
+
+- Cada tarefa passa a ter um **prazo** (data limite), opcional
+- Tarefas com prazo vencido e ainda não concluídas recebem um **alerta visual de atraso**
+- O resumo do quadro passa a mostrar a **quantidade de tarefas atrasadas**
+
+### Justificativa
+
+Em uma empresa de logística, o atraso de uma tarefa costuma significar o atraso de uma entrega ao cliente final. O escopo inicial permitia priorizar tarefas, mas não mostrava quais estavam fora do prazo, e isso é essencial para o acompanhamento do desempenho da equipe. Por isso, o pedido foi aceito e priorizado à frente da finalização da documentação.
+
+### Como a mudança foi gerenciada
+
+| Ação | Onde |
+|---|---|
+| Registro do pedido em dois novos cards | Kanban: issues #14 (funcionalidade) e #15 (testes) |
+| Repriorização: os novos cards passam à frente dos cards de documentação final | Kanban |
+| Análise do impacto em modelo, banco de dados, validação, API, interface, testes e diagrama de classes | Este README |
+| Adaptação do banco já existente, sem perda das tarefas cadastradas | Código |
+| Testes automatizados da nova regra, executados no pipeline | `tests/` e GitHub Actions |
+
+Os itens fora do escopo continuam os mesmos.
+
 ## Metodologia
 
 O projeto adota o **Kanban**, com entregas pequenas e incrementais. As tarefas são acompanhadas na aba **Projects** do GitHub, em três colunas:
